@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en" data-design="A" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brennwald &amp; Robertson — Criminal Defense &amp; Personal Injury — Washington, DC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Oswald:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ══ RESET ══════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+a { text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { cursor: pointer; border: none; background: transparent; }
+
+/* ══ ICON SYSTEM ════════════════════════════════════════════
+   All icons are inline SVG injected via JS — no emoji.
+   .icon class sizes them; each practice card gets .icon-wrap
+══════════════════════════════════════════════════════════ */
+.icon { display: inline-block; flex-shrink: 0; }
+.icon svg { display: block; }
+.icon-wrap {
+  width: 52px; height: 52px; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px; flex-shrink: 0;
+}
+
+/* ══ LANG TOGGLE ════════════════════════════════════════════ */
+[data-lang="fr"] .lang-en { display: none !important; }
+[data-lang="en"] .lang-fr { display: none !important; }
+.lang-btn {
+  font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 500;
+  letter-spacing: 0.12em; padding: 4px 12px; border-radius: 2px;
+  transition: all 0.2s; opacity: 0.75;
+}
+.lang-btn:hover { opacity: 1; }
+
+/* ══ DESIGN SWITCHER ════════════════════════════════════════ */
+#switcher {
+  position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+}
+#switcher-label {
+  font-family: 'DM Sans', sans-serif; font-size: 9px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: rgba(255,255,255,0.55);
+  background: rgba(0,0,0,0.72); padding: 4px 10px; border-radius: 20px;
+  backdrop-filter: blur(8px);
+}
+#switcher-btns {
+  display: flex; gap: 6px; background: rgba(0,0,0,0.75);
+  padding: 8px 10px; border-radius: 24px; backdrop-filter: blur(12px);
+}
+.sw-btn {
+  border: none; border-radius: 50%; width: 36px; height: 36px;
+  font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.04em; transition: all 0.2s; opacity: 0.45;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 2px; line-height: 1;
+}
+.sw-btn.active { opacity: 1; transform: scale(1.1); }
+.sw-btn span.sw-name { font-size: 7px; letter-spacing: 0.1em; display: block; }
+#btn-A { background: #1A1A2E; color: #E8C878; }
+#btn-B { background: #F7F3EE; color: #2C1810; }
+#btn-C { background: #0D0D0D; color: #D4AF37; }
+#btn-D { background: #1B3A5C; color: #A8C5E2; }
+
+
+/* ════════════════════════════════════════════════════════════
+   DESIGN A  —  Capitol Blue / Bold Authority
+   Deep navy #1A1A2E · Electric gold #E8C878 · Oswald headers
+════════════════════════════════════════════════════════════ */
+[data-design="A"] {
+  --bg: #1A1A2E; --surface: #14142A; --surface2: #101025;
+  --accent: #E8C878; --accent2: #C9A84C;
+  --text: #F0EDE8; --muted: rgba(240,237,232,0.58);
+  --border: rgba(232,200,120,0.18);
+  --hf: 'Oswald', sans-serif; --bf: 'DM Sans', sans-serif;
+}
+[data-design="A"] body { background: var(--bg); color: var(--text); font-family: var(--bf); }
+
+[data-design="A"] .nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(20,20,42,0.96); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 56px; height: 72px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+[data-design="A"] .nav-logo {
+  font-family: var(--hf); font-size: 17px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
+  line-height: 1.1;
+}
+[data-design="A"] .nav-logo span { display: block; font-size: 9px; letter-spacing: 0.22em; color: var(--muted); font-weight: 400; }
+[data-design="A"] .nav-links { display: flex; gap: 36px; align-items: center; }
+[data-design="A"] .nav-links a {
+  font-family: var(--bf); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); transition: color 0.2s;
+}
+[data-design="A"] .nav-links a:hover { color: var(--accent); }
+[data-design="A"] .lang-btn { color: var(--accent); border: 1px solid var(--accent); }
+
+[data-design="A"] .hero {
+  min-height: 91vh; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden;
+}
+[data-design="A"] .hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 64px; background: var(--bg);
+}
+[data-design="A"] .eyebrow {
+  font-family: var(--bf); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent);
+  margin-bottom: 24px; display: flex; align-items: center; gap: 10px;
+}
+[data-design="A"] .hero-h1 {
+  font-family: var(--hf); font-size: clamp(46px, 5vw, 76px);
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+  line-height: 0.96; color: var(--text); margin-bottom: 8px;
+}
+[data-design="A"] .hero-h1 em { font-style: normal; color: var(--accent); display: block; }
+[data-design="A"] .hero-sub {
+  font-family: var(--bf); font-size: 15px; font-weight: 300;
+  line-height: 1.75; color: var(--muted); max-width: 440px; margin: 24px 0 40px;
+}
+[data-design="A"] .hero-stats {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 20px;
+  padding: 28px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  margin-bottom: 44px;
+}
+[data-design="A"] .sn { font-family: var(--hf); font-size: 38px; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; line-height: 1; }
+[data-design="A"] .sl { font-family: var(--bf); font-size: 10px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 5px; }
+[data-design="A"] .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+[data-design="A"] .btn-p {
+  display: inline-block; padding: 14px 32px; background: var(--accent); color: var(--bg);
+  font-family: var(--hf); font-size: 13px; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; transition: all 0.2s;
+}
+[data-design="A"] .btn-p:hover { background: var(--accent2); }
+[data-design="A"] .btn-s {
+  display: inline-block; padding: 13px 32px; border: 1px solid var(--accent); color: var(--accent);
+  font-family: var(--hf); font-size: 13px; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; transition: all 0.2s;
+}
+[data-design="A"] .btn-s:hover { background: rgba(232,200,120,0.08); }
+[data-design="A"] .hero-right { position: relative; overflow: hidden; }
+[data-design="A"] .hero-right img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(20%) contrast(1.1); opacity: 0.82; }
+[data-design="A"] .hero-right::after { content:''; position:absolute; inset:0; background: linear-gradient(to right, var(--bg) 0%, transparent 35%); pointer-events:none; }
+[data-design="A"] .hero-badge {
+  position: absolute; bottom: 40px; right: 40px; z-index: 2;
+  background: var(--accent); padding: 18px 24px; text-align: right;
+}
+[data-design="A"] .hero-badge strong { display:block; font-family: var(--hf); font-size: 18px; font-weight: 700; letter-spacing: 0.06em; color: var(--bg); }
+[data-design="A"] .hero-badge span { font-family: var(--bf); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--bg); opacity: 0.7; }
+
+[data-design="A"] .adm-bar {
+  background: var(--surface); border-top: 1px solid var(--border);
+  padding: 16px 56px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+}
+[data-design="A"] .adm-label {
+  font-family: var(--bf); font-size: 9px; font-weight: 600; letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--accent); white-space: nowrap;
+}
+[data-design="A"] .adm-items { display: flex; gap: 18px; flex-wrap: wrap; }
+[data-design="A"] .adm-item {
+  font-family: var(--bf); font-size: 11px; color: var(--muted);
+  padding-left: 12px; border-left: 2px solid var(--accent);
+}
+
+[data-design="A"] .section { padding: 96px 56px; }
+[data-design="A"] .sec-eyebrow {
+  font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+}
+[data-design="A"] .sec-h2 {
+  font-family: var(--hf); font-size: clamp(30px, 3.5vw, 50px);
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--text); margin-bottom: 20px; line-height: 1.08;
+}
+[data-design="A"] .sec-lead {
+  font-family: var(--bf); font-size: 15px; font-weight: 300;
+  line-height: 1.8; color: var(--muted); max-width: 640px;
+}
+[data-design="A"] .practice-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 2px; margin-top: 52px;
+}
+[data-design="A"] .pc {
+  background: var(--surface); padding: 40px 36px;
+  border-top: 3px solid transparent; transition: border-color 0.25s;
+}
+[data-design="A"] .pc:hover { border-top-color: var(--accent); }
+[data-design="A"] .icon-wrap { background: rgba(232,200,120,0.1); }
+[data-design="A"] .pc-name {
+  font-family: var(--hf); font-size: 17px; font-weight: 600; letter-spacing: 0.09em;
+  text-transform: uppercase; color: var(--text); margin-bottom: 10px;
+}
+[data-design="A"] .pc-desc { font-family: var(--bf); font-size: 13px; line-height: 1.72; color: var(--muted); }
+
+[data-design="A"] .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+[data-design="A"] .about-img-wrap { position: relative; }
+[data-design="A"] .about-img-wrap img { width: 100%; aspect-ratio: 4/5; object-fit: cover; filter: grayscale(20%); }
+[data-design="A"] .about-img-wrap::before { content:''; position:absolute; inset:-10px -10px 10px 10px; border: 2px solid var(--accent); z-index:-1; }
+[data-design="A"] .about-cap {
+  position: absolute; bottom: -18px; right: -18px;
+  background: var(--accent); padding: 14px 18px;
+  font-family: var(--hf); font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--bg);
+}
+[data-design="A"] .about-text { display: flex; flex-direction: column; gap: 18px; }
+[data-design="A"] .about-p { font-family: var(--bf); font-size: 14px; line-height: 1.85; color: var(--muted); }
+[data-design="A"] .cred-list { margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+[data-design="A"] .cred { display: flex; gap: 12px; align-items: flex-start; }
+[data-design="A"] .cred-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; flex-shrink:0; margin-top: 7px; }
+[data-design="A"] .cred-txt { font-family: var(--bf); font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+[data-design="A"] .testi-section { background: var(--surface); position: relative; overflow: hidden; }
+[data-design="A"] .testi-section::before {
+  content:''; position:absolute; inset:0;
+  background-image: url('photos/capitol-marble.jpg');
+  background-size: cover; background-position: center; opacity: 0.05;
+}
+[data-design="A"] .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 28px; position: relative; margin-top: 48px; }
+[data-design="A"] .tc {
+  background: rgba(20,20,42,0.88); padding: 36px 32px;
+  border-left: 3px solid var(--accent); backdrop-filter: blur(4px);
+}
+[data-design="A"] .tc-q {
+  font-family: var(--bf); font-size: 14px; line-height: 1.8; color: var(--muted); font-style: italic; margin-bottom: 18px;
+}
+[data-design="A"] .tc-a { font-family: var(--hf); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+
+[data-design="A"] .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+[data-design="A"] .ci-list { display: flex; flex-direction: column; gap: 24px; margin-top: 32px; }
+[data-design="A"] .ci { display: flex; gap: 16px; align-items: flex-start; }
+[data-design="A"] .ci-icon {
+  width: 42px; height: 42px; background: var(--accent);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--bg);
+}
+[data-design="A"] .ci-strong { display: block; font-family: var(--hf); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); margin-bottom: 4px; }
+[data-design="A"] .ci-val { font-family: var(--bf); font-size: 14px; color: var(--muted); line-height: 1.5; }
+[data-design="A"] .form { display: flex; flex-direction: column; gap: 14px; }
+[data-design="A"] .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+[data-design="A"] .ff { display: flex; flex-direction: column; gap: 5px; }
+[data-design="A"] .fl { font-family: var(--bf); font-size: 9px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+[data-design="A"] .fi, [data-design="A"] .ft, [data-design="A"] .fsel {
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text); font-family: var(--bf); font-size: 14px;
+  padding: 11px 14px; outline: none; width: 100%; transition: border-color 0.2s;
+}
+[data-design="A"] .fi:focus, [data-design="A"] .ft:focus, [data-design="A"] .fsel:focus { border-color: var(--accent); }
+[data-design="A"] .ft { resize: vertical; min-height: 110px; }
+[data-design="A"] .fsel option { background: var(--surface); }
+[data-design="A"] .fdis { font-family: var(--bf); font-size: 10px; color: var(--muted); line-height: 1.6; opacity: 0.75; }
+
+[data-design="A"] .footer {
+  background: #0A0A1A; border-top: 1px solid var(--border);
+  padding: 36px 56px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+}
+[data-design="A"] .footer-logo { font-family: var(--hf); font-size: 15px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+[data-design="A"] .footer-dis { font-family: var(--bf); font-size: 10px; color: var(--muted); line-height: 1.6; max-width: 500px; text-align: center; opacity: 0.7; }
+[data-design="A"] .footer-contact { font-family: var(--bf); font-size: 11px; color: var(--muted); text-align: right; line-height: 1.7; }
+
+
+/* ════════════════════════════════════════════════════════════
+   DESIGN B  —  Warm Parchment / Traditional Authority
+   Cream #FAF6F0 · Deep brown #1C1008 · Cormorant Garamond
+════════════════════════════════════════════════════════════ */
+[data-design="B"] {
+  --bg: #FAF6F0; --surface: #F0E8DC; --surface2: #E8DDCE;
+  --accent: #7A4F1E; --accent2: #9B6535;
+  --text: #1C1008; --muted: #5A4030;
+  --border: rgba(122,79,30,0.16);
+  --hf: 'Cormorant Garamond', serif; --bf: 'DM Sans', sans-serif;
+}
+[data-design="B"] body { background: var(--bg); color: var(--text); font-family: var(--bf); }
+
+[data-design="B"] .nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250,246,240,0.97); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 72px; height: 80px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+[data-design="B"] .nav-logo { font-family: var(--hf); font-size: 24px; font-weight: 600; letter-spacing: 0.03em; color: var(--accent); font-style: italic; }
+[data-design="B"] .nav-logo span { display: block; font-size: 10px; font-style: normal; font-family: var(--bf); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 400; }
+[data-design="B"] .nav-links { display: flex; gap: 40px; align-items: center; }
+[data-design="B"] .nav-links a { font-family: var(--bf); font-size: 11px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); transition: color 0.2s; }
+[data-design="B"] .nav-links a:hover { color: var(--accent); }
+[data-design="B"] .lang-btn { color: var(--accent); border: 1px solid var(--accent); }
+
+[data-design="B"] .hero {
+  min-height: 88vh; position: relative; overflow: hidden; display: flex; align-items: center;
+}
+[data-design="B"] .hero-bg { position: absolute; inset: 0; }
+[data-design="B"] .hero-bg img { width: 100%; height: 100%; object-fit: cover; filter: sepia(20%) contrast(0.92); opacity: 0.45; }
+[data-design="B"] .hero-bg::after { content:''; position:absolute; inset:0; background: linear-gradient(105deg, rgba(250,246,240,0.88) 0%, rgba(250,246,240,0.72) 50%, rgba(250,246,240,0.30) 100%); }
+[data-design="B"] .hero-left { position: relative; z-index: 2; padding: 80px 80px; max-width: 800px; }
+[data-design="B"] .eyebrow {
+  font-family: var(--bf); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent);
+  margin-bottom: 28px; display: flex; align-items: center; gap: 14px;
+}
+[data-design="B"] .eyebrow::before { content:''; display:block; width: 36px; height:1px; background: var(--accent); }
+[data-design="B"] .hero-h1 { font-family: var(--hf); font-size: clamp(52px, 6vw, 86px); font-weight: 600; line-height: 1.08; color: var(--text); margin-bottom: 8px; }
+[data-design="B"] .hero-h1 em { font-style: italic; color: var(--accent); }
+[data-design="B"] .hero-sub { font-family: var(--bf); font-size: 16px; font-weight: 300; line-height: 1.8; color: var(--muted); max-width: 540px; margin: 24px 0 48px; }
+[data-design="B"] .hero-stats { display: flex; gap: 52px; flex-wrap: wrap; padding: 32px 0; border-top: 1px solid var(--border); margin-top: 8px; }
+[data-design="B"] .sn { font-family: var(--hf); font-size: 56px; font-weight: 400; color: var(--accent); line-height: 1; }
+[data-design="B"] .sl { font-family: var(--bf); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 6px; max-width: 90px; }
+[data-design="B"] .ctas { display: flex; gap: 20px; margin-top: 48px; flex-wrap: wrap; }
+[data-design="B"] .btn-p { display:inline-block; padding: 16px 42px; background: var(--accent); color: #FAF6F0; font-family: var(--bf); font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; transition: all 0.2s; }
+[data-design="B"] .btn-p:hover { background: var(--accent2); }
+[data-design="B"] .btn-s { display:inline-block; padding: 15px 42px; border: 1px solid var(--accent); color: var(--accent); font-family: var(--bf); font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; transition: all 0.2s; }
+[data-design="B"] .btn-s:hover { background: rgba(122,79,30,0.06); }
+
+[data-design="B"] .adm-bar { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 16px 80px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+[data-design="B"] .adm-label { font-family: var(--bf); font-size: 9px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+[data-design="B"] .adm-items { display: flex; gap: 20px; flex-wrap: wrap; }
+[data-design="B"] .adm-item { font-family: var(--bf); font-size: 11px; color: var(--muted); padding-left: 12px; border-left: 1px solid var(--border); }
+
+[data-design="B"] .section { padding: 96px 80px; }
+[data-design="B"] .sec-eyebrow { font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+[data-design="B"] .sec-eyebrow::before { content:''; display:block; width:24px; height:1px; background:var(--accent); }
+[data-design="B"] .sec-h2 { font-family: var(--hf); font-size: clamp(36px, 4vw, 58px); font-weight: 600; color: var(--text); margin-bottom: 20px; line-height: 1.12; }
+[data-design="B"] .sec-lead { font-family: var(--bf); font-size: 16px; font-weight: 300; line-height: 1.8; color: var(--muted); max-width: 620px; }
+
+[data-design="B"] .practice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 24px; margin-top: 52px; }
+[data-design="B"] .pc { background: var(--surface); padding: 44px 40px; border: 1px solid var(--border); transition: all 0.25s; }
+[data-design="B"] .pc:hover { border-color: var(--accent); background: var(--surface2); }
+[data-design="B"] .icon-wrap { background: rgba(122,79,30,0.1); }
+[data-design="B"] .pc-name { font-family: var(--hf); font-size: 22px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+[data-design="B"] .pc-desc { font-family: var(--bf); font-size: 13px; line-height: 1.75; color: var(--muted); }
+
+[data-design="B"] .about-wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }
+[data-design="B"] .about-img-wrap { position: relative; }
+[data-design="B"] .about-img-wrap img { width: 100%; aspect-ratio: 3/4; object-fit: cover; filter: sepia(8%); }
+[data-design="B"] .about-cap { position: absolute; bottom: -22px; left: -22px; background: var(--accent); padding: 16px 20px; font-family: var(--bf); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FAF6F0; }
+[data-design="B"] .about-text { display: flex; flex-direction: column; gap: 18px; }
+[data-design="B"] .about-p { font-family: var(--bf); font-size: 14px; line-height: 1.88; color: var(--muted); }
+[data-design="B"] .cred-list { margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+[data-design="B"] .cred { display: flex; gap: 12px; align-items: flex-start; }
+[data-design="B"] .cred-dot { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; flex-shrink:0; margin-top: 8px; }
+[data-design="B"] .cred-txt { font-family: var(--bf); font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+[data-design="B"] .testi-section { background: var(--surface2); }
+[data-design="B"] .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 24px; margin-top: 48px; }
+[data-design="B"] .tc { background: var(--bg); padding: 36px 32px; border: 1px solid var(--border); }
+[data-design="B"] .tc-q { font-family: var(--hf); font-size: 17px; font-weight: 400; line-height: 1.7; color: var(--muted); font-style: italic; margin-bottom: 18px; }
+[data-design="B"] .tc-a { font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+
+[data-design="B"] .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+[data-design="B"] .ci-list { display: flex; flex-direction: column; gap: 24px; margin-top: 32px; }
+[data-design="B"] .ci { display: flex; gap: 18px; align-items: flex-start; }
+[data-design="B"] .ci-icon { width: 44px; height: 44px; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); }
+[data-design="B"] .ci-strong { display: block; font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+[data-design="B"] .ci-val { font-family: var(--bf); font-size: 14px; color: var(--muted); line-height: 1.5; }
+[data-design="B"] .form { display: flex; flex-direction: column; gap: 14px; }
+[data-design="B"] .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+[data-design="B"] .ff { display: flex; flex-direction: column; gap: 5px; }
+[data-design="B"] .fl { font-family: var(--bf); font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+[data-design="B"] .fi, [data-design="B"] .ft, [data-design="B"] .fsel { background: var(--surface); border: 1px solid var(--border); color: var(--text); font-family: var(--bf); font-size: 14px; padding: 11px 14px; outline: none; width: 100%; transition: border-color 0.2s; }
+[data-design="B"] .fi:focus, [data-design="B"] .ft:focus, [data-design="B"] .fsel:focus { border-color: var(--accent); }
+[data-design="B"] .ft { resize: vertical; min-height: 110px; }
+[data-design="B"] .fdis { font-family: var(--bf); font-size: 10px; color: var(--muted); line-height: 1.6; opacity: 0.7; }
+
+[data-design="B"] .footer { background: var(--text); padding: 36px 80px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+[data-design="B"] .footer-logo { font-family: var(--hf); font-size: 20px; font-weight: 600; letter-spacing: 0.02em; color: #C9883E; font-style: italic; }
+[data-design="B"] .footer-dis { font-family: var(--bf); font-size: 10px; color: rgba(250,246,240,0.4); line-height: 1.6; max-width: 500px; text-align: center; }
+[data-design="B"] .footer-contact { font-family: var(--bf); font-size: 11px; color: rgba(250,246,240,0.5); text-align: right; line-height: 1.7; }
+
+
+/* ════════════════════════════════════════════════════════════
+   DESIGN C  —  Stark Black / Maximum Contrast
+   #080808 · D4AF37 gold · Space Grotesk — the fighter
+════════════════════════════════════════════════════════════ */
+[data-design="C"] {
+  --bg: #080808; --surface: #111; --surface2: #1A1A1A;
+  --accent: #D4AF37; --accent2: #B8960C;
+  --text: #F5F5F5; --muted: rgba(245,245,245,0.52);
+  --border: rgba(212,175,55,0.14);
+  --hf: 'Oswald', sans-serif; --bf: 'Space Grotesk', sans-serif;
+}
+[data-design="C"] body { background: var(--bg); color: var(--text); font-family: var(--bf); }
+
+[data-design="C"] .nav { position: sticky; top: 0; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--border); padding: 0 56px; height: 68px; display: flex; align-items: center; justify-content: space-between; }
+[data-design="C"] .nav-logo { font-family: var(--hf); font-size: 16px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text); }
+[data-design="C"] .nav-logo span { display: block; font-size: 8px; letter-spacing: 0.22em; color: var(--accent); font-family: var(--bf); font-weight: 500; }
+[data-design="C"] .nav-links { display: flex; gap: 32px; align-items: center; }
+[data-design="C"] .nav-links a { font-family: var(--bf); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); transition: color 0.2s; }
+[data-design="C"] .nav-links a:hover { color: var(--accent); }
+[data-design="C"] .lang-btn { color: var(--accent); border: 1px solid var(--accent); }
+
+[data-design="C"] .hero { min-height: 94vh; display: flex; align-items: stretch; }
+[data-design="C"] .hero-left { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 80px 64px; border-right: 1px solid var(--border); }
+[data-design="C"] .eyebrow { font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 32px; }
+[data-design="C"] .hero-h1 { font-family: var(--hf); font-size: clamp(54px, 7vw, 100px); font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.9; color: var(--text); margin-bottom: 40px; }
+[data-design="C"] .hero-h1 em { font-style: normal; color: var(--accent); display: block; }
+[data-design="C"] .hero-sub { font-family: var(--bf); font-size: 14px; font-weight: 300; line-height: 1.8; color: var(--muted); max-width: 460px; margin-bottom: 48px; }
+[data-design="C"] .ctas { display: flex; gap: 14px; }
+[data-design="C"] .btn-p { display:inline-block; padding: 14px 36px; background: var(--accent); color: var(--bg); font-family: var(--bf); font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; transition: all 0.2s; }
+[data-design="C"] .btn-p:hover { background: var(--accent2); }
+[data-design="C"] .btn-s { display:inline-block; padding: 13px 36px; border: 1px solid rgba(245,245,245,0.22); color: var(--muted); font-family: var(--bf); font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; transition: all 0.2s; }
+[data-design="C"] .btn-s:hover { border-color: var(--muted); color: var(--text); }
+
+[data-design="C"] .hero-right { width: 380px; flex-shrink: 0; display: flex; flex-direction: column; }
+[data-design="C"] .c-stat { flex: 1; padding: 44px 48px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; background: var(--surface); }
+[data-design="C"] .c-stat:last-child { border-bottom: none; background: var(--accent); }
+[data-design="C"] .c-stat:last-child .sn { color: var(--bg); }
+[data-design="C"] .c-stat:last-child .sl { color: var(--bg); opacity: 0.65; }
+[data-design="C"] .sn { font-family: var(--hf); font-size: 60px; font-weight: 700; color: var(--accent); letter-spacing: 0.01em; line-height: 1; }
+[data-design="C"] .sl { font-family: var(--bf); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+
+[data-design="C"] .adm-bar { background: var(--surface); border-top: 1px solid var(--border); padding: 18px 56px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+[data-design="C"] .adm-label { font-family: var(--bf); font-size: 9px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+[data-design="C"] .adm-items { display: flex; gap: 18px; flex-wrap: wrap; }
+[data-design="C"] .adm-item { font-family: var(--bf); font-size: 11px; color: var(--muted); padding-left: 12px; border-left: 1px solid var(--border); }
+
+[data-design="C"] .section { padding: 96px 64px; }
+[data-design="C"] .sec-eyebrow { font-family: var(--bf); font-size: 9px; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+[data-design="C"] .sec-h2 { font-family: var(--hf); font-size: clamp(36px, 4.5vw, 64px); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; color: var(--text); margin-bottom: 20px; line-height: 1.04; }
+[data-design="C"] .sec-lead { font-family: var(--bf); font-size: 15px; font-weight: 300; line-height: 1.8; color: var(--muted); max-width: 600px; }
+
+[data-design="C"] .practice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1px; background: var(--border); margin-top: 52px; }
+[data-design="C"] .pc { background: var(--surface2); padding: 44px 40px; border-bottom: 3px solid transparent; transition: border-color 0.2s; }
+[data-design="C"] .pc:hover { border-bottom-color: var(--accent); }
+[data-design="C"] .icon-wrap { background: rgba(212,175,55,0.09); }
+[data-design="C"] .pc-name { font-family: var(--hf); font-size: 17px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text); margin-bottom: 10px; }
+[data-design="C"] .pc-desc { font-family: var(--bf); font-size: 13px; line-height: 1.72; color: var(--muted); }
+
+[data-design="C"] .about-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+[data-design="C"] .about-img-wrap { position: relative; }
+[data-design="C"] .about-img-wrap img { width: 100%; aspect-ratio: 3/4; object-fit: cover; filter: contrast(1.12) grayscale(20%); }
+[data-design="C"] .about-img-wrap::after { content:''; position:absolute; inset:0; background: linear-gradient(to top, rgba(8,8,8,0.45) 0%, transparent 55%); pointer-events:none; }
+[data-design="C"] .about-cap { position: absolute; bottom: 0; left: 0; right: 0; z-index: 2; padding: 18px 22px; font-family: var(--hf); font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+[data-design="C"] .about-text { display: flex; flex-direction: column; gap: 18px; }
+[data-design="C"] .about-p { font-family: var(--bf); font-size: 14px; line-height: 1.88; color: var(--muted); }
+[data-design="C"] .cred-list { margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+[data-design="C"] .cred { display: flex; gap: 12px; align-items: flex-start; }
+[data-design="C"] .cred-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; flex-shrink:0; margin-top: 7px; }
+[data-design="C"] .cred-txt { font-family: var(--bf); font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+[data-design="C"] .testi-section { background: var(--surface); position: relative; overflow: hidden; }
+[data-design="C"] .testi-section::before { content:''; position:absolute; inset:0; background-image: url('photos/column-capital.jpg'); background-size: cover; background-position: center; opacity: 0.04; }
+[data-design="C"] .testi-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 1px; background: var(--border); position: relative; margin-top: 48px; }
+[data-design="C"] .tc { background: var(--surface2); padding: 40px 36px; }
+[data-design="C"] .tc-q { font-family: var(--bf); font-size: 14px; line-height: 1.8; color: var(--muted); font-style: italic; margin-bottom: 22px; position: relative; padding-top: 32px; }
+[data-design="C"] .tc-q::before { content:'"'; position:absolute; top: -8px; left: 0; font-size: 72px; line-height: 1; color: var(--accent); font-family: Georgia, serif; opacity: 0.4; }
+[data-design="C"] .tc-a { font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+
+[data-design="C"] .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+[data-design="C"] .ci-list { display: flex; flex-direction: column; gap: 24px; margin-top: 32px; }
+[data-design="C"] .ci { display: flex; gap: 16px; align-items: flex-start; }
+[data-design="C"] .ci-icon { width: 42px; height: 42px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); }
+[data-design="C"] .ci-strong { display: block; font-family: var(--bf); font-size: 9px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+[data-design="C"] .ci-val { font-family: var(--bf); font-size: 14px; color: var(--muted); line-height: 1.5; }
+[data-design="C"] .form { display: flex; flex-direction: column; gap: 13px; }
+[data-design="C"] .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+[data-design="C"] .ff { display: flex; flex-direction: column; gap: 5px; }
+[data-design="C"] .fl { font-family: var(--bf); font-size: 9px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); }
+[data-design="C"] .fi, [data-design="C"] .ft, [data-design="C"] .fsel { background: var(--surface); border: 1px solid var(--border); color: var(--text); font-family: var(--bf); font-size: 14px; padding: 11px 14px; outline: none; width: 100%; transition: border-color 0.2s; }
+[data-design="C"] .fi:focus, [data-design="C"] .ft:focus, [data-design="C"] .fsel:focus { border-color: var(--accent); }
+[data-design="C"] .ft { resize: vertical; min-height: 110px; }
+[data-design="C"] .fsel option { background: var(--surface); }
+[data-design="C"] .fdis { font-family: var(--bf); font-size: 10px; color: var(--muted); line-height: 1.6; }
+
+[data-design="C"] .footer { background: #040404; border-top: 1px solid var(--border); padding: 36px 64px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+[data-design="C"] .footer-logo { font-family: var(--hf); font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+[data-design="C"] .footer-dis { font-family: var(--bf); font-size: 10px; color: var(--muted); line-height: 1.6; max-width: 500px; text-align: center; }
+[data-design="C"] .footer-contact { font-family: var(--bf); font-size: 11px; color: var(--muted); text-align: right; line-height: 1.7; }
+
+
+/* ════════════════════════════════════════════════════════════
+   DESIGN D  —  Capitol Hill Blue / Civic Trust
+   Federal navy hero · White surface · Gold accents
+════════════════════════════════════════════════════════════ */
+[data-design="D"] {
+  --bg: #F3F6FA; --surface: #FFFFFF; --surface2: #E8EEF6;
+  --accent: #1B3A5C; --accent2: #2A5080; --gold: #9B7830;
+  --text: #0D1F35; --muted: #4A6080;
+  --border: rgba(27,58,92,0.1);
+  --hf: 'Source Serif 4', serif; --bf: 'DM Sans', sans-serif;
+}
+[data-design="D"] body { background: var(--bg); color: var(--text); font-family: var(--bf); }
+
+[data-design="D"] .nav { position: sticky; top: 0; z-index: 100; background: var(--accent); padding: 0 72px; height: 76px; display: flex; align-items: center; justify-content: space-between; }
+[data-design="D"] .nav-logo { font-family: var(--hf); font-size: 20px; font-weight: 600; letter-spacing: 0.01em; color: #fff; }
+[data-design="D"] .nav-logo span { display: block; font-size: 9px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.6); font-family: var(--bf); }
+[data-design="D"] .nav-links { display: flex; gap: 36px; align-items: center; }
+[data-design="D"] .nav-links a { font-family: var(--bf); font-size: 11px; font-weight: 400; letter-spacing: 0.09em; text-transform: uppercase; color: rgba(255,255,255,0.65); transition: color 0.2s; }
+[data-design="D"] .nav-links a:hover { color: #fff; }
+[data-design="D"] .lang-btn { color: #fff; border: 1px solid rgba(255,255,255,0.45); }
+
+[data-design="D"] .hero { min-height: 88vh; display: grid; grid-template-columns: 3fr 2fr; overflow: hidden; }
+[data-design="D"] .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 80px 120px 80px 80px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 93% 100%, 0 100%); }
+[data-design="D"] .eyebrow { font-family: var(--bf); font-size: 10px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 24px; }
+[data-design="D"] .hero-h1 { font-family: var(--hf); font-size: clamp(42px, 4.8vw, 70px); font-weight: 600; line-height: 1.1; color: #fff; margin-bottom: 24px; }
+[data-design="D"] .hero-h1 em { font-style: italic; display: block; color: #D4AF37; }
+[data-design="D"] .hero-sub { font-family: var(--bf); font-size: 15px; font-weight: 300; line-height: 1.8; color: rgba(255,255,255,0.68); max-width: 460px; margin-bottom: 44px; }
+[data-design="D"] .ctas { display: flex; gap: 16px; }
+[data-design="D"] .btn-p { display:inline-block; padding: 14px 36px; background: #D4AF37; color: var(--accent); font-family: var(--bf); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; transition: all 0.2s; }
+[data-design="D"] .btn-p:hover { background: #B8960C; }
+[data-design="D"] .btn-s { display:inline-block; padding: 13px 36px; border: 1px solid rgba(255,255,255,0.38); color: rgba(255,255,255,0.82); font-family: var(--bf); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; transition: all 0.2s; }
+[data-design="D"] .btn-s:hover { border-color: #fff; color: #fff; }
+
+[data-design="D"] .hero-right { position: relative; background: var(--bg); overflow: hidden; }
+[data-design="D"] .hero-right img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; filter: contrast(1.05) brightness(0.9); }
+[data-design="D"] .hero-stats { position: absolute; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(3,1fr); background: rgba(27,58,92,0.92); backdrop-filter: blur(10px); padding: 24px 28px; gap: 8px; }
+[data-design="D"] .sn { font-family: var(--hf); font-size: 36px; font-weight: 600; color: #D4AF37; line-height: 1; }
+[data-design="D"] .sl { font-family: var(--bf); font-size: 10px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 4px; }
+
+[data-design="D"] .adm-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 80px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+[data-design="D"] .adm-label { font-family: var(--bf); font-size: 9px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+[data-design="D"] .adm-items { display: flex; gap: 20px; flex-wrap: wrap; }
+[data-design="D"] .adm-item { font-family: var(--bf); font-size: 11px; color: var(--muted); padding-left: 12px; border-left: 2px solid var(--border); }
+
+[data-design="D"] .section { padding: 96px 80px; }
+[data-design="D"] .sec-eyebrow { font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+[data-design="D"] .sec-h2 { font-family: var(--hf); font-size: clamp(32px, 3.5vw, 52px); font-weight: 600; color: var(--text); margin-bottom: 20px; line-height: 1.18; }
+[data-design="D"] .sec-lead { font-family: var(--bf); font-size: 16px; font-weight: 300; line-height: 1.8; color: var(--muted); max-width: 620px; }
+
+[data-design="D"] .practice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px,1fr)); gap: 24px; margin-top: 52px; }
+[data-design="D"] .pc { background: var(--surface); padding: 40px 36px; border: 1px solid var(--border); border-top: 4px solid var(--accent); transition: box-shadow 0.25s; }
+[data-design="D"] .pc:hover { box-shadow: 0 8px 32px rgba(27,58,92,0.1); }
+[data-design="D"] .icon-wrap { background: var(--surface2); }
+[data-design="D"] .pc-name { font-family: var(--hf); font-size: 20px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+[data-design="D"] .pc-desc { font-family: var(--bf); font-size: 13px; line-height: 1.75; color: var(--muted); }
+
+[data-design="D"] .about-wrap { background: var(--surface); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+[data-design="D"] .about-img-wrap { position: relative; }
+[data-design="D"] .about-img-wrap img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+[data-design="D"] .about-img-wrap::before { content:''; position:absolute; top: -16px; left: -16px; width: 60px; height: 60px; background: var(--gold); z-index: -1; }
+[data-design="D"] .about-cap { position: absolute; bottom: -16px; right: -16px; background: var(--accent); padding: 14px 18px; font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; }
+[data-design="D"] .about-text { display: flex; flex-direction: column; gap: 18px; }
+[data-design="D"] .about-p { font-family: var(--bf); font-size: 14px; line-height: 1.88; color: var(--muted); }
+[data-design="D"] .cred-list { margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
+[data-design="D"] .cred { display: flex; gap: 12px; align-items: flex-start; }
+[data-design="D"] .cred-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink:0; margin-top: 7px; }
+[data-design="D"] .cred-txt { font-family: var(--bf); font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+[data-design="D"] .testi-section { background: var(--accent); }
+[data-design="D"] .testi-section .sec-eyebrow { color: rgba(212,175,55,0.8); }
+[data-design="D"] .testi-section .sec-h2 { color: #fff; }
+[data-design="D"] .testi-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 24px; margin-top: 48px; }
+[data-design="D"] .tc { background: rgba(255,255,255,0.07); padding: 36px 32px; border: 1px solid rgba(255,255,255,0.1); }
+[data-design="D"] .tc-q { font-family: var(--hf); font-size: 17px; font-weight: 300; line-height: 1.7; color: rgba(255,255,255,0.82); font-style: italic; margin-bottom: 18px; }
+[data-design="D"] .tc-a { font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #D4AF37; }
+
+[data-design="D"] .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+[data-design="D"] .ci-list { display: flex; flex-direction: column; gap: 24px; margin-top: 32px; }
+[data-design="D"] .ci { display: flex; gap: 18px; align-items: flex-start; }
+[data-design="D"] .ci-icon { width: 44px; height: 44px; background: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; }
+[data-design="D"] .ci-strong { display: block; font-family: var(--bf); font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+[data-design="D"] .ci-val { font-family: var(--bf); font-size: 14px; color: var(--muted); line-height: 1.5; }
+[data-design="D"] .form { display: flex; flex-direction: column; gap: 14px; }
+[data-design="D"] .frow { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+[data-design="D"] .ff { display: flex; flex-direction: column; gap: 5px; }
+[data-design="D"] .fl { font-family: var(--bf); font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+[data-design="D"] .fi, [data-design="D"] .ft, [data-design="D"] .fsel { background: var(--surface); border: 1px solid var(--border); color: var(--text); font-family: var(--bf); font-size: 14px; padding: 11px 14px; outline: none; width: 100%; transition: border-color 0.2s; }
+[data-design="D"] .fi:focus, [data-design="D"] .ft:focus, [data-design="D"] .fsel:focus { border-color: var(--accent); }
+[data-design="D"] .ft { resize: vertical; min-height: 110px; }
+[data-design="D"] .fdis { font-family: var(--bf); font-size: 10px; color: var(--muted); line-height: 1.6; }
+
+[data-design="D"] .footer { background: var(--text); padding: 36px 80px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+[data-design="D"] .footer-logo { font-family: var(--hf); font-size: 18px; font-weight: 600; letter-spacing: 0.01em; color: #D4AF37; }
+[data-design="D"] .footer-dis { font-family: var(--bf); font-size: 10px; color: rgba(255,255,255,0.38); line-height: 1.6; max-width: 500px; text-align: center; }
+[data-design="D"] .footer-contact { font-family: var(--bf); font-size: 11px; color: rgba(255,255,255,0.5); text-align: right; line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<!-- ══ DESIGN SWITCHER ══ -->
+<div id="switcher">
+  <div id="switcher-label">Design</div>
+  <div id="switcher-btns">
+    <button class="sw-btn active" id="btn-A" onclick="setDesign('A')">A<span class="sw-name">Bold</span></button>
+    <button class="sw-btn" id="btn-B" onclick="setDesign('B')">B<span class="sw-name">Classic</span></button>
+    <button class="sw-btn" id="btn-C" onclick="setDesign('C')">C<span class="sw-name">Dark</span></button>
+    <button class="sw-btn" id="btn-D" onclick="setDesign('D')">D<span class="sw-name">Civic</span></button>
+  </div>
+</div>
+
+<!-- ══ NAV ══ -->
+<nav class="nav">
+  <div class="nav-logo">
+    Brennwald &amp; Robertson
+    <span lang-en>Criminal Defense · Personal Injury · Washington, DC</span>
+    <span lang-fr>Défense Pénale · Préjudice Personnel · Washington, DC</span>
+  </div>
+  <div class="nav-links">
+    <a href="#practice" class="lang-en">Practice Areas</a>
+    <a href="#practice" class="lang-fr">Domaines</a>
+    <a href="#about" class="lang-en">About</a>
+    <a href="#about" class="lang-fr">À Propos</a>
+    <a href="#testimonials" class="lang-en">Clients</a>
+    <a href="#testimonials" class="lang-fr">Clients</a>
+    <a href="#contact" class="lang-en">Contact</a>
+    <a href="#contact" class="lang-fr">Contact</a>
+    <button class="lang-btn" onclick="toggleLang()">
+      <span class="lang-en">FR</span>
+      <span class="lang-fr">EN</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home">
+  <div class="hero-left" id="hero-left">
+    <p class="eyebrow lang-en">Washington, DC · Maryland · Virginia · Federal Court</p>
+    <p class="eyebrow lang-fr">Washington, DC · Maryland · Virginie · Tribunal Fédéral</p>
+
+    <h1 class="hero-h1 lang-en">Your Rights.<br><em>Your Fight.</em></h1>
+    <h1 class="hero-h1 lang-fr">Vos Droits.<br><em>Votre Combat.</em></h1>
+
+    <p class="hero-sub lang-en">
+      For over 34 years, Brennwald &amp; Robertson has stood beside clients facing the most serious
+      challenges of their lives — criminal charges, catastrophic injuries, and the moments when the 
+      outcome changes everything. We are attorneys who specialize in personal injury and criminal law, 
+      and we bring a wealth of firsthand experience to every case.
+    </p>
+    <p class="hero-sub lang-fr">
+      Depuis plus de 34 ans, Brennwald &amp; Robertson accompagne les clients face aux défis les plus sérieux
+      de leur vie — accusations criminelles, blessures graves, et les moments où tout peut basculer.
+      Nous sommes des avocats spécialisés en droit pénal et en préjudice personnel.
+    </p>
+
+    <!-- Design A/B show stats here; C/D handled by JS -->
+    <div class="hero-stats" id="hero-stats">
+      <div>
+        <div class="sn">34+</div>
+        <div class="sl lang-en">Years in Practice</div>
+        <div class="sl lang-fr">Années de Pratique</div>
+      </div>
+      <div>
+        <div class="sn">1,000+</div>
+        <div class="sl lang-en">Cases Litigated</div>
+        <div class="sl lang-fr">Dossiers Traités</div>
+      </div>
+      <div>
+        <div class="sn">100+</div>
+        <div class="sl lang-en">Judges Appeared Before</div>
+        <div class="sl lang-fr">Juges Rencontrés</div>
+      </div>
+    </div>
+
+    <div class="ctas">
+      <a href="#contact" class="btn-p lang-en">Free Consultation</a>
+      <a href="#contact" class="btn-p lang-fr">Consultation Gratuite</a>
+      <a href="#practice" class="btn-s lang-en">Our Practice Areas</a>
+      <a href="#practice" class="btn-s lang-fr">Domaines de Pratique</a>
+    </div>
+  </div>
+
+  <div class="hero-right" id="hero-right">
+    <img src="photos/dc-rowhouses.jpg" alt="Capitol Hill, Washington DC">
+    <div class="hero-badge">
+      <strong>922 Penn. Ave SE</strong>
+      <span>Capitol Hill, Washington DC</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BAR ADMISSIONS ══ -->
+<div class="adm-bar">
+  <span class="adm-label lang-en">Bar Admissions</span>
+  <span class="adm-label lang-fr">Barreaux</span>
+  <div class="adm-items">
+    <span class="adm-item">District of Columbia Bar · 1986</span>
+    <span class="adm-item">Maryland State Bar · 1985</span>
+    <span class="adm-item">Virginia State Bar</span>
+    <span class="adm-item">U.S. District Court, D.C.</span>
+    <span class="adm-item">U.S. Court of Appeals, D.C. &amp; 4th Circuits</span>
+    <span class="adm-item">U.S. Supreme Court</span>
+  </div>
+</div>
+
+<!-- ══ PRACTICE AREAS ══ -->
+<section class="section" id="practice">
+  <p class="sec-eyebrow lang-en">What We Do</p>
+  <p class="sec-eyebrow lang-fr">Nos Services</p>
+  <h2 class="sec-h2 lang-en">Practice Areas</h2>
+  <h2 class="sec-h2 lang-fr">Domaines de Pratique</h2>
+  <p class="sec-lead lang-en">
+    We understand the immense stakes involved in personal injury and criminal cases. 
+    From the moment a potential client first contacts us, we put the full support of the firm behind them — 
+    keeping clients informed, explaining available options, and ensuring no question goes unanswered.
+    Every case is a partnership.
+  </p>
+  <p class="sec-lead lang-fr">
+    Nous comprenons les enjeux immenses des affaires pénales et de préjudice personnel.
+    Dès le premier contact, nous mettons toute la force du cabinet derrière chaque client —
+    en les tenant informés, en expliquant leurs options, en répondant à chaque question.
+    Chaque dossier est un partenariat.
+  </p>
+
+  <div class="practice-grid">
+    <div class="pc">
+      <div class="icon-wrap" id="icon-shield"></div>
+      <div class="pc-name lang-en">Criminal Defense</div>
+      <div class="pc-name lang-fr">Défense Pénale</div>
+      <p class="pc-desc lang-en">
+        Felony and misdemeanor charges in DC Superior Court, U.S. District Court, and Maryland courts.
+        Dozens of jury and bench trials, including murder and serious felony cases.
+        One notable victory: a Not Guilty by Reason of Insanity in a DC murder case — the first such verdict in over 20 years at the time.
+      </p>
+      <p class="pc-desc lang-fr">
+        Crimes et délits devant la Cour supérieure de DC, le tribunal fédéral et les tribunaux du Maryland.
+        Des dizaines de procès, y compris des meurtres et des crimes graves. Résultats remarquables obtenus.
+      </p>
+    </div>
+    <div class="pc">
+      <div class="icon-wrap" id="icon-car"></div>
+      <div class="pc-name lang-en">Personal Injury</div>
+      <div class="pc-name lang-fr">Préjudice Personnel</div>
+      <p class="pc-desc lang-en">
+        Auto accidents, truck collisions, premises liability, and catastrophic injury claims across DC, Maryland, and Virginia.
+        Steve has obtained millions of dollars in compensation for clients — whether through trial or settlement.
+        No fee unless we win.
+      </p>
+      <p class="pc-desc lang-fr">
+        Accidents de voiture, camion, responsabilité civile et blessures graves dans tout le DMV.
+        Des millions récupérés pour nos clients en procès ou par règlement amiable. Aucun honoraire sans victoire.
+      </p>
+    </div>
+    <div class="pc">
+      <div class="icon-wrap" id="icon-dui"></div>
+      <div class="pc-name lang-en">DUI / DWI Defense</div>
+      <div class="pc-name lang-fr">Défense DUI / DWI</div>
+      <p class="pc-desc lang-en">
+        DC DUI law is complex and the consequences are severe — license suspension, fines, and potential jail time.
+        We have defended hundreds of DUI cases at every level of court, from first offense to federal.
+      </p>
+      <p class="pc-desc lang-fr">
+        La loi DUI à DC est complexe — suspension de permis, amendes, emprisonnement possible.
+        Nous avons défendu des centaines de dossiers DUI à tous les niveaux de tribunal.
+      </p>
+    </div>
+    <div class="pc">
+      <div class="icon-wrap" id="icon-gavel"></div>
+      <div class="pc-name lang-en">Violent Crimes</div>
+      <div class="pc-name lang-fr">Crimes Violents</div>
+      <p class="pc-desc lang-en">
+        Simple and aggravated assault, domestic violence, weapons charges, and homicide.
+        34 years of trial advocacy in Washington's courts when the stakes are highest.
+      </p>
+      <p class="pc-desc lang-fr">
+        Agression simple et aggravée, violence domestique, infractions aux armes, homicide.
+        34 ans de plaidoirie devant les tribunaux de Washington quand les enjeux sont les plus élevés.
+      </p>
+    </div>
+    <div class="pc">
+      <div class="icon-wrap" id="icon-drug"></div>
+      <div class="pc-name lang-en">Drug Offenses</div>
+      <div class="pc-name lang-fr">Infractions aux Stupéfiants</div>
+      <p class="pc-desc lang-en">
+        Possession, distribution, and trafficking charges in DC and federal court.
+        Decades of experience navigating DC's evolving drug laws and federal sentencing guidelines.
+      </p>
+      <p class="pc-desc lang-fr">
+        Possession, distribution et trafic devant les tribunaux de DC et fédéraux.
+        Des décennies d'expérience dans les lois DC en matière de drogue.
+      </p>
+    </div>
+    <div class="pc">
+      <div class="icon-wrap" id="icon-medical"></div>
+      <div class="pc-name lang-en">Medical Malpractice</div>
+      <div class="pc-name lang-fr">Faute Médicale</div>
+      <p class="pc-desc lang-en">
+        When healthcare providers fall short and patients suffer lasting harm,
+        we pursue accountability and full compensation for clients across DC, Maryland, and Virginia.
+      </p>
+      <p class="pc-desc lang-fr">
+        Quand les prestataires de soins font défaut et que les patients subissent un préjudice durable,
+        nous poursuivons la responsabilité et une indemnisation complète dans tout le DMV.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section class="section" id="about">
+  <div class="about-wrap">
+    <div class="about-img-wrap">
+      <img src="photos/ftc-rotunda.jpg" alt="Washington DC Courthouse">
+      <div class="about-cap lang-en">34 Years · Capitol Hill, DC</div>
+      <div class="about-cap lang-fr">34 Ans · Capitol Hill, DC</div>
+    </div>
+    <div class="about-text">
+      <p class="sec-eyebrow lang-en">The Attorney</p>
+      <p class="sec-eyebrow lang-fr">L'Avocat</p>
+      <h2 class="sec-h2 lang-en">Stephen F. Brennwald</h2>
+      <h2 class="sec-h2 lang-fr">Stephen F. Brennwald</h2>
+
+      <p class="about-p lang-en">
+        Over the course of his 34 years of legal practice, Steve has appeared before more than 100 different 
+        judges in State and Federal Courts. He has litigated thousands of cases, handled dozens of jury and 
+        non-jury trials — including murder and other serious felony cases. 
+        One notable victory was a Not-Guilty-By-Reason-Of-Insanity in a Washington, DC murder case, 
+        the first such verdict in over 20 years at the time.
+      </p>
+      <p class="about-p lang-fr">
+        Au cours de ses 34 ans de pratique juridique, Steve a comparu devant plus de 100 juges différents 
+        dans les tribunaux d'État et fédéraux. Il a plaidé des milliers d'affaires, dont des dizaines de 
+        procès avec et sans jury — y compris des meurtres et d'autres crimes graves.
+        Une victoire notable : un verdict de non-culpabilité pour cause d'aliénation mentale dans une affaire 
+        de meurtre à Washington DC — le premier tel verdict en plus de 20 ans à l'époque.
+      </p>
+      <p class="about-p lang-en">
+        With respect to civil cases, Steve has obtained millions of dollars in compensation for a host of clients, 
+        whether through trial or settlement. At Brennwald &amp; Robertson, we are a cohesive team dedicated to 
+        effectively resolving our clients' legal problems. We believe every case is a partnership between 
+        our clients and us. We concentrate on keeping clients informed by clearly explaining their available options 
+        and ensuring they do not have any unanswered questions.
+      </p>
+      <p class="about-p lang-fr">
+        En matière civile, Steve a obtenu des millions de dollars d'indemnisation pour ses clients, 
+        que ce soit par procès ou par règlement amiable. Chez Brennwald &amp; Robertson, nous sommes une équipe 
+        unie dédiée à résoudre efficacement les problèmes juridiques de nos clients. Nous croyons que chaque 
+        dossier est un partenariat — nous gardons nos clients informés et nous assurons qu'aucune question ne reste sans réponse.
+      </p>
+      <p class="about-p lang-en">
+        Steve had the unique experience of being born in Cameroon, West Africa, grew up in Switzerland, 
+        and is fluent in French. He proudly calls Washington home. He is on the board of directors of the 
+        Historic Congressional Cemetery and is the chair of the board of directors of the Adventist Community 
+        Services of the Greater Washington Area.
+      </p>
+      <p class="about-p lang-fr">
+        Steve a eu l'expérience unique d'être né au Cameroun, en Afrique de l'Ouest, d'avoir grandi en Suisse, 
+        et est parfaitement francophone. Il est fier d'appeler Washington son domicile. Il est au conseil 
+        d'administration du Historic Congressional Cemetery et préside le conseil d'administration de 
+        l'Adventist Community Services of the Greater Washington Area.
+      </p>
+
+      <div class="cred-list">
+        <div class="cred"><div class="cred-dot"></div><p class="cred-txt">J.D., Catholic University, Columbus School of Law · 1985 · Law Review</p></div>
+        <div class="cred"><div class="cred-dot"></div><p class="cred-txt">Admitted: DC Bar 1986 · Maryland Bar 1985 · Virginia Bar · U.S. Supreme Court</p></div>
+        <div class="cred"><div class="cred-dot"></div><p class="cred-txt">U.S. Court of Appeals, D.C. Circuit · 4th Circuit · U.S. District Court, D.C.</p></div>
+        <div class="cred"><div class="cred-dot"></div><p class="cred-txt">President-Elect, Trial Lawyers Association of Washington, D.C.</p></div>
+        <div class="cred"><div class="cred-dot"></div><p class="cred-txt">Member: D.C. Trial Lawyers Assn · MD Association for Justice · ABA</p></div>
+        <div class="cred"><div class="cred-dot"></div><p class="cred-txt">Former Adjunct Professor, Washington Adventist University</p></div>
+        <div class="cred"><div class="cred-dot"></div>
+          <p class="cred-txt lang-en">Born in Cameroon, West Africa · Raised in Switzerland · Fluent in French</p>
+          <p class="cred-txt lang-fr">Né au Cameroun, Afrique de l'Ouest · Élevé en Suisse · Français courant</p>
+        </div>
+        <div class="cred"><div class="cred-dot"></div><p class="cred-txt">Board of Directors, Historic Congressional Cemetery · Chair, Adventist Community Services of Greater Washington</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section class="section testi-section" id="testimonials">
+  <p class="sec-eyebrow lang-en">Client Voices</p>
+  <p class="sec-eyebrow lang-fr">Témoignages</p>
+  <h2 class="sec-h2 lang-en">What Clients Say</h2>
+  <h2 class="sec-h2 lang-fr">Ce Que Disent Nos Clients</h2>
+  <div class="testi-grid">
+    <div class="tc">
+      <p class="tc-q lang-en">
+        Mr. Brennwald was very knowledgeable, understanding, and thorough. His years of experience in this field 
+        proved very valuable as he was able to read judges and district attorneys. I highly recommend him.
+      </p>
+      <p class="tc-q lang-fr">
+        M. Brennwald était très compétent, compréhensif et méticuleux. Ses années d'expérience se sont avérées 
+        très précieuses — il savait lire les juges et les procureurs. Je le recommande vivement.
+      </p>
+      <p class="tc-a lang-en">— Former Client · DUI Defense</p>
+      <p class="tc-a lang-fr">— Ancien Client · Défense DUI</p>
+    </div>
+    <div class="tc">
+      <p class="tc-q lang-en">
+        He took on my case — took my calls, answered my questions, allayed my fears — and fought for me. 
+        After two days of trial I felt vindicated when the judge found me not guilty of all charges.
+      </p>
+      <p class="tc-q lang-fr">
+        Il a pris mon dossier — a répondu à mes appels, répondu à mes questions, apaisé mes craintes — 
+        et s'est battu pour moi. Après deux jours de procès, j'ai été acquitté de toutes les charges.
+      </p>
+      <p class="tc-a lang-en">— Former Client · Criminal Defense · Not Guilty Verdict</p>
+      <p class="tc-a lang-fr">— Ancien Client · Défense Pénale · Verdict Non Coupable</p>
+    </div>
+    <div class="tc">
+      <p class="tc-q lang-en">
+        I found his conduct to be very personable and compassionate. His representations in court were competent 
+        and skillful. I have great respect for his abilities as an attorney and highly recommend him.
+      </p>
+      <p class="tc-q lang-fr">
+        J'ai trouvé sa conduite très personnelle et compatissante. Ses plaidoiries au tribunal étaient compétentes 
+        et habiles. J'ai grand respect pour ses capacités en tant qu'avocat et le recommande vivement.
+      </p>
+      <p class="tc-a lang-en">— Former Client · Personal Injury</p>
+      <p class="tc-a lang-fr">— Ancien Client · Préjudice Personnel</p>
+    </div>
+    <div class="tc">
+      <p class="tc-q lang-en">
+        The way the team at Brennwald &amp; Robertson made every effort to fulfill promises made — you should take 
+        great pride that justice in your capable hands has once again prevailed. We all hold a humble respect 
+        and admiration toward you.
+      </p>
+      <p class="tc-q lang-fr">
+        La façon dont l'équipe de Brennwald &amp; Robertson a fait tous les efforts pour tenir ses promesses — 
+        vous devriez être très fiers que la justice entre vos mains capables ait de nouveau prévalu.
+      </p>
+      <p class="tc-a lang-en">— Former Client Family · Federal Court Matter</p>
+      <p class="tc-a lang-fr">— Famille d'un Ancien Client · Affaire Fédérale</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="section" id="contact">
+  <div class="contact-wrap">
+    <div>
+      <p class="sec-eyebrow lang-en">Reach Us</p>
+      <p class="sec-eyebrow lang-fr">Nous Contacter</p>
+      <h2 class="sec-h2 lang-en">Free Consultation</h2>
+      <h2 class="sec-h2 lang-fr">Consultation Gratuite</h2>
+      <p class="sec-lead lang-en">
+        Criminal charges and injury claims both move quickly. Whether you face an immediate arrest 
+        or need to evaluate a potential claim, the sooner you speak with an attorney the more options 
+        you have. Call or write — we respond promptly.
+      </p>
+      <p class="sec-lead lang-fr">
+        Les charges pénales et les réclamations bougent vite. Que vous fassiez face à une arrestation 
+        immédiate ou que vous évaluiez une réclamation potentielle, plus tôt vous parlez à un avocat, 
+        plus vous avez d'options. Appelez ou écrivez — nous répondons rapidement.
+      </p>
+
+      <div class="ci-list">
+        <div class="ci">
+          <div class="ci-icon" id="ci-phone"></div>
+          <div>
+            <strong class="ci-strong lang-en">Phone</strong>
+            <strong class="ci-strong lang-fr">Téléphone</strong>
+            <span class="ci-val">(202) 544-1990</span>
+          </div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon" id="ci-mail"></div>
+          <div>
+            <strong class="ci-strong">Email</strong>
+            <span class="ci-val">sfbrennwald@gmail.com</span>
+          </div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon" id="ci-pin"></div>
+          <div>
+            <strong class="ci-strong lang-en">Office</strong>
+            <strong class="ci-strong lang-fr">Bureau</strong>
+            <span class="ci-val">922 Pennsylvania Avenue SE<br>Washington, DC 20003<br>Capitol Hill</span>
+          </div>
+        </div>
+        <div class="ci">
+          <div class="ci-icon" id="ci-clock"></div>
+          <div>
+            <strong class="ci-strong lang-en">Hours</strong>
+            <strong class="ci-strong lang-fr">Heures</strong>
+            <span class="ci-val lang-en">Monday–Friday, 9:00 AM – 5:00 PM<br>After hours by arrangement</span>
+            <span class="ci-val lang-fr">Lundi–Vendredi, 9h00 – 17h00<br>En dehors des heures sur arrangement</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="form" onsubmit="return false">
+      <div class="frow">
+        <div class="ff">
+          <label class="fl lang-en">First Name</label>
+          <label class="fl lang-fr">Prénom</label>
+          <input type="text" class="fi" placeholder="Jane">
+        </div>
+        <div class="ff">
+          <label class="fl lang-en">Last Name</label>
+          <label class="fl lang-fr">Nom</label>
+          <input type="text" class="fi" placeholder="Smith">
+        </div>
+      </div>
+      <div class="ff">
+        <label class="fl">Email</label>
+        <input type="email" class="fi" placeholder="jane@email.com">
+      </div>
+      <div class="ff">
+        <label class="fl lang-en">Phone</label>
+        <label class="fl lang-fr">Téléphone</label>
+        <input type="tel" class="fi" placeholder="(202) 555-0100">
+      </div>
+      <div class="ff">
+        <label class="fl lang-en">Matter Type</label>
+        <label class="fl lang-fr">Type de Dossier</label>
+        <select class="fsel">
+          <option class="lang-en">Criminal Defense</option>
+          <option class="lang-en">Personal Injury</option>
+          <option class="lang-en">DUI / DWI Defense</option>
+          <option class="lang-en">Violent Crimes</option>
+          <option class="lang-en">Drug Offenses</option>
+          <option class="lang-en">Medical Malpractice</option>
+          <option class="lang-en">Other</option>
+        </select>
+      </div>
+      <div class="ff">
+        <label class="fl lang-en">Tell us about your situation</label>
+        <label class="fl lang-fr">Décrivez votre situation</label>
+        <textarea class="ft" placeholder="Brief description of your matter..."></textarea>
+      </div>
+      <button type="submit" class="btn-p lang-en" style="width:100%">Request Consultation</button>
+      <button type="submit" class="btn-p lang-fr" style="width:100%">Demander une Consultation</button>
+      <p class="fdis lang-en">
+        This form does not create an attorney-client relationship. Do not include privileged or confidential 
+        information. Brennwald &amp; Robertson · 922 Pennsylvania Ave SE · Washington DC 20003.
+      </p>
+      <p class="fdis lang-fr">
+        Ce formulaire ne crée pas de relation avocat-client. N'incluez pas d'informations confidentielles.
+        Brennwald &amp; Robertson · 922 Pennsylvania Ave SE · Washington DC 20003.
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="footer-logo">Brennwald &amp; Robertson</div>
+  <p class="footer-dis lang-en">
+    Attorney advertising. Prior results do not guarantee similar outcomes. This website is for informational 
+    purposes only and does not constitute legal advice or create an attorney-client relationship. 
+    Licensed in the District of Columbia, Maryland, and Virginia.
+  </p>
+  <p class="footer-dis lang-fr">
+    Publicité d'avocat. Les résultats passés ne garantissent pas des résultats similaires. Ce site est 
+    à titre informatif uniquement et ne constitue pas un conseil juridique. 
+    Licencié dans DC, Maryland et Virginie.
+  </p>
+  <div class="footer-contact">
+    <div>(202) 544-1990</div>
+    <div>922 Pennsylvania Ave SE, Washington DC 20003</div>
+    <div>© 2025 Brennwald &amp; Robertson</div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════════ -->
+<script>
+// ── Lucide-style SVG icons (hand-drawn from Lucide spec, MIT license) ──────
+// Each returns an SVG string at the given size and color
+function svgIcon(name, size, color) {
+  const s = size || 22;
+  const c = color || 'currentColor';
+  const icons = {
+    shield: `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    car: `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h14l4 6v4a2 2 0 0 1-2 2h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 9v6"/><path d="M14 9l2 6"/></svg>`,
+    alertTriangle: `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+    gavel: `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-1-2H5v17h2v-7h5l1 2h7V6h-6z"/><line x1="3" y1="21" x2="21" y2="21"/></svg>`,
+    pillBottle: `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="4" rx="1"/><path d="M7 7v14a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V7H7z"/><line x1="11" y1="12" x2="13" y2="12"/><line x1="12" y1="11" x2="12" y2="13"/></svg>`,
+    stethoscope: `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>`,
+    phone: `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.59a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+    mail: `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
+    mapPin: `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+    clock: `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  };
+  return icons[name] || '';
+}
+
+// ── Inject icons into practice cards ───────────────────────
+function injectIcons() {
+  const d = document.documentElement.getAttribute('data-design');
+  // Get accent color per design
+  const colors = { A: '#E8C878', B: '#7A4F1E', C: '#D4AF37', D: '#1B3A5C' };
+  const c = colors[d] || '#C9A55C';
+
+  const map = {
+    'icon-shield':  ['shield', c],
+    'icon-car':     ['car', c],
+    'icon-dui':     ['alertTriangle', c],
+    'icon-gavel':   ['gavel', c],
+    'icon-drug':    ['pillBottle', c],
+    'icon-medical': ['stethoscope', c],
+    'ci-phone':     ['phone', d === 'B' ? '#7A4F1E' : d === 'D' ? '#fff' : c],
+    'ci-mail':      ['mail',  d === 'B' ? '#7A4F1E' : d === 'D' ? '#fff' : c],
+    'ci-pin':       ['mapPin', d === 'B' ? '#7A4F1E' : d === 'D' ? '#fff' : c],
+    'ci-clock':     ['clock', d === 'B' ? '#7A4F1E' : d === 'D' ? '#fff' : c],
+  };
+
+  Object.entries(map).forEach(([id, [name, color]]) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = svgIcon(name, 22, color);
+  });
+}
+
+// ── Hero layout per design ──────────────────────────────────
+function layoutHero(d) {
+  const hero = document.querySelector('.hero');
+  const left = document.getElementById('hero-left');
+  const right = document.getElementById('hero-right');
+  const stats = document.getElementById('hero-stats');
+
+  if (d === 'C') {
+    hero.style.cssText = 'min-height:94vh;display:flex;align-items:stretch;';
+    left.style.cssText = 'flex:1;display:flex;flex-direction:column;justify-content:center;padding:80px 64px;border-right:1px solid rgba(212,175,55,0.14);';
+    if (stats) stats.style.display = 'none';
+    right.style.cssText = 'width:380px;flex-shrink:0;display:flex;flex-direction:column;';
+    right.innerHTML = `
+      <div class="c-stat"><div class="sn">34+</div><div class="sl lang-en">Years in Practice</div><div class="sl lang-fr">Années</div></div>
+      <div class="c-stat"><div class="sn">1,000+</div><div class="sl lang-en">Cases Litigated</div><div class="sl lang-fr">Dossiers</div></div>
+      <div class="c-stat"><div class="sn">$M+</div><div class="sl lang-en">Recovered for Clients</div><div class="sl lang-fr">Récupérés</div></div>`;
+
+  } else if (d === 'D') {
+    hero.style.cssText = 'min-height:88vh;display:grid;grid-template-columns:3fr 2fr;overflow:hidden;';
+    left.style.cssText = 'display:flex;flex-direction:column;justify-content:center;padding:80px 120px 80px 80px;background:#1B3A5C;clip-path:polygon(0 0,100% 0,93% 100%,0 100%);';
+    if (stats) stats.style.display = 'none';
+    right.style.cssText = 'position:relative;background:#F3F6FA;overflow:hidden;';
+    right.innerHTML = `
+      <img src="photos/monument-aerial-nw.jpg" alt="Washington DC" style="width:100%;height:100%;object-fit:cover;opacity:0.85;filter:contrast(1.05) brightness(0.9);">
+      <div class="hero-stats" style="position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);background:rgba(27,58,92,0.93);backdrop-filter:blur(10px);padding:24px 28px;gap:8px;">
+        <div><div class="sn">34+</div><div class="sl lang-en">Years</div><div class="sl lang-fr">Ans</div></div>
+        <div><div class="sn">1,000+</div><div class="sl lang-en">Cases</div><div class="sl lang-fr">Dossiers</div></div>
+        <div><div class="sn">100+</div><div class="sl lang-en">Judges</div><div class="sl lang-fr">Juges</div></div>
+      </div>`;
+
+  } else if (d === 'A') {
+    hero.style.cssText = 'min-height:91vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;';
+    left.style.cssText = 'display:flex;flex-direction:column;justify-content:center;padding:80px 64px;background:#1A1A2E;';
+    if (stats) stats.style.display = '';
+    right.style.cssText = 'position:relative;overflow:hidden;';
+    right.innerHTML = `
+      <img src="photos/dc-rowhouses.jpg" alt="Capitol Hill" style="width:100%;height:100%;object-fit:cover;filter:grayscale(20%) contrast(1.1);opacity:0.82;">
+      <div style="position:absolute;inset:0;background:linear-gradient(to right,#1A1A2E 0%,rgba(26,26,46,0.4) 45%,transparent 100%);pointer-events:none;"></div>
+      <div class="hero-badge"><strong>922 Penn. Ave SE</strong><span>Capitol Hill, Washington DC</span></div>`;
+
+  } else { // B
+    hero.style.cssText = 'min-height:88vh;position:relative;overflow:hidden;display:flex;align-items:center;';
+    left.style.cssText = 'position:relative;z-index:2;padding:80px 80px;max-width:800px;';
+    if (stats) stats.style.display = '';
+    right.style.cssText = 'position:absolute;inset:0;pointer-events:none;';
+    right.innerHTML = `
+      <div class="hero-bg" style="position:absolute;inset:0;">
+        <img src="photos/lincoln-aerial.jpg" alt="Washington DC" style="width:100%;height:100%;object-fit:cover;filter:sepia(20%) contrast(0.92);opacity:0.45;">
+        <div style="position:absolute;inset:0;background:linear-gradient(105deg,rgba(250,246,240,0.88) 0%,rgba(250,246,240,0.72) 50%,rgba(250,246,240,0.30) 100%);"></div>
+      </div>`;
+  }
+}
+
+// ── Design switcher ─────────────────────────────────────────
+function setDesign(d) {
+  document.documentElement.setAttribute('data-design', d);
+  document.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + d).classList.add('active');
+  layoutHero(d);
+  injectIcons();
+  // Re-apply lang visibility
+  const lang = document.documentElement.getAttribute('data-lang') || 'en';
+  document.documentElement.setAttribute('data-lang', lang);
+}
+
+// ── Language toggle ─────────────────────────────────────────
+function toggleLang() {
+  const html = document.documentElement;
+  const curr = html.getAttribute('data-lang') || 'en';
+  html.setAttribute('data-lang', curr === 'en' ? 'fr' : 'en');
+}
+
+// ── Init ────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  layoutHero('A');
+  injectIcons();
+});
+</script>
+
+</body>
+</html>
